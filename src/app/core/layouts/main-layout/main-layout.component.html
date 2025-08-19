@@ -1,0 +1,18 @@
+<div class="d-flex flex-column vh-100">
+    <!-- Header -->
+    <app-header (toggleSidebar)="isSidebarPinned = !isSidebarPinned"></app-header>
+  
+    <div class="d-flex flex-grow-1 min-h-0">
+      <!-- Sidebar -->
+      <app-sidebar class="bg-light border-end" [isPinned]="isSidebarPinned"></app-sidebar>
+  
+      <!-- Main Content Area -->
+      <main class="flex-grow-1 p-3 overflow-auto">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  
+    <!-- Footer -->
+    <app-footer></app-footer>
+  </div>
+  
