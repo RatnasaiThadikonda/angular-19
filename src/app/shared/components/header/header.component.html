@@ -1,22 +1,39 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container-fluid">
-      <!-- Sidebar toggle button -->
-      <button class="btn btn-outline-light me-2" (click)="change()">
-        <i class="bi bi-list"></i>
-      </button>
-  
-      <a class="navbar-brand" routerLink="/">MyApp</a>
-  
-      <div class="collapse navbar-collapse">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/profile"><i class="bi bi-person-circle"></i> Profile</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-  
+<nav
+  class="flex items-center justify-between bg-gray-900 text-white px-4 py-2 shadow transition-colors duration-300 dark:bg-gray-800">
+  <!-- Left: Sidebar toggle + brand -->
+  <div class="flex items-center space-x-3">
+    <!-- Sidebar toggle button -->
+    <button (click)="change()"
+      class="p-2 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-600 transition">
+      <lucide-icon name="menu" class="w-5 h-5"></lucide-icon>
+    </button>
+
+    <!-- App name / logo -->
+    <a routerLink="/" class="text-lg font-semibold hover:text-gray-300 transition">
+      MyApp
+    </a>
+  </div>
+
+  <!-- Right: Profile, Logout, Theme Switcher -->
+  <div class="flex items-center space-x-4">
+    <!-- Theme Switcher -->
+    <select [(ngModel)]="selectedTheme" (change)="changeTheme()"
+      class="bg-gray-800 text-gray-200 px-2 py-1 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-gray-600 transition dark:bg-gray-700">
+      <option value="light">🌞 Light</option>
+      <option value="dark">🌙 Dark</option>
+      <option value="system">🖥️ System</option>
+    </select>
+
+    <!-- Profile -->
+    <a routerLink="/profile" class="flex items-center space-x-1 hover:text-gray-300 transition">
+      <lucide-icon name="user" class="w-5 h-5"></lucide-icon>
+      <!-- <span class="hidden sm:inline">Profile</span> -->
+    </a>
+
+    <!-- Logout -->
+    <a routerLink="/logout" class="flex items-center space-x-1 hover:text-gray-300 transition">
+      <lucide-icon name="log-out" class="w-5 h-5"></lucide-icon>
+      <!-- <span class="hidden sm:inline">Logout</span> -->
+    </a>
+  </div>
+</nav>
